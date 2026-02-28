@@ -1,0 +1,192 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<title>Roblox Studio Day 1</title>
+<style>
+.slide{display:none}
+.slide.active{display:block}
+</style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-100 text-slate-800">
+
+<div class="max-w-5xl mx-auto p-6">
+
+<div class="flex justify-between items-center mb-6">
+<h1 class="text-2xl font-bold">Roblox Studio – Day 1</h1>
+<div id="counter" class="text-sm"></div>
+</div>
+
+<div id="slides">
+
+<!-- Slide 1 -->
+<div class="slide active">
+<h2 class="text-3xl font-extrabold">Welcome, Creator 🚀</h2>
+<p class="mt-4 text-lg">Today’s mission: Build your first Obby using Parts and make it playable.</p>
+<div class="mt-6 p-4 bg-white rounded-xl shadow">
+<p>Every game starts from an empty world. Game developers design the world first — this is called <b>Level Design</b>.</p>
+</div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+<h2 class="text-2xl font-bold">Step 1: Prepare Workspace</h2>
+<ul class="mt-4 list-disc ml-6 space-y-2">
+<li>Open Roblox Studio</li>
+<li>Select Baseplate template</li>
+<li>Wait until 3D world loads</li>
+</ul>
+<div class="mt-6 bg-white p-4 rounded-xl shadow">
+<b>Baseplate</b> = empty flat template to start building.
+</div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+<h2 class="text-2xl font-bold">Important Tabs</h2>
+<div class="grid md:grid-cols-2 gap-4 mt-4">
+<div class="bg-white p-4 rounded-xl shadow">Home – basic building tools</div>
+<div class="bg-white p-4 rounded-xl shadow">Model – grouping & snapping</div>
+<div class="bg-white p-4 rounded-xl shadow">Test – try your game</div>
+<div class="bg-white p-4 rounded-xl shadow">Explorer – object list</div>
+</div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+<h2 class="text-2xl font-bold">Creating a Part</h2>
+<ol class="mt-4 list-decimal ml-6 space-y-2">
+<li>Click Home → Part</li>
+<li>Select the Part</li>
+<li>Turn Anchored ON</li>
+</ol>
+<div class="mt-6 bg-red-50 p-4 rounded-xl">
+If not anchored, it will fall when you press Play.
+</div>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+<h2 class="text-2xl font-bold">3D Axis</h2>
+<div class="grid md:grid-cols-3 gap-4 mt-4">
+<div class="bg-white p-4 rounded-xl shadow">X → Left / Right</div>
+<div class="bg-white p-4 rounded-xl shadow">Y → Up / Down</div>
+<div class="bg-white p-4 rounded-xl shadow">Z → Forward / Back</div>
+</div>
+</div>
+
+<!-- Slide 6 Drag Drop -->
+<div class="slide">
+<h2 class="text-2xl font-bold">Mini Game: Anchor or Not?</h2>
+<p class="mt-2">Drag to correct box.</p>
+
+<div class="grid md:grid-cols-2 gap-6 mt-6">
+<div>
+<div draggable="true" ondragstart="drag(event)" id="anchor" class="bg-white p-3 rounded-xl shadow mb-2 cursor-move">Anchored ON</div>
+<div draggable="true" ondragstart="drag(event)" id="noanchor" class="bg-white p-3 rounded-xl shadow cursor-move">Anchored OFF</div>
+</div>
+
+<div>
+<div ondrop="drop(event)" ondragover="allowDrop(event)" data-answer="anchor" class="p-6 bg-green-100 rounded-xl mb-4 text-center">Does NOT fall</div>
+<div ondrop="drop(event)" ondragover="allowDrop(event)" data-answer="noanchor" class="p-6 bg-yellow-100 rounded-xl text-center">Falls when play</div>
+</div>
+</div>
+
+<div id="dragResult" class="mt-4 font-semibold"></div>
+</div>
+
+<!-- Slide 7 Quiz -->
+<div class="slide">
+<h2 class="text-2xl font-bold">Quick Quiz</h2>
+
+<div class="mt-4 space-y-4">
+<div>
+<p>1. What does Anchored do?</p>
+<button onclick="check(this,true)" class="option">Locks object</button>
+<button onclick="check(this,false)" class="option">Changes color</button>
+</div>
+</div>
+
+<div id="quizResult" class="mt-4 font-bold"></div>
+</div>
+
+<!-- Slide 8 -->
+<div class="slide">
+<h2 class="text-2xl font-bold">Your Challenge</h2>
+<div class="grid md:grid-cols-3 gap-4 mt-4">
+<div class="bg-green-100 p-4 rounded-xl">
+<b>Must</b>
+<ul class="text-sm mt-2 list-disc ml-4">
+<li>5 Parts</li>
+<li>Anchor all</li>
+<li>Playtest</li>
+</ul>
+</div>
+<div class="bg-blue-100 p-4 rounded-xl">
+<b>Should</b>
+<ul class="text-sm mt-2 list-disc ml-4">
+<li>Vary distance</li>
+<li>Use cylinder</li>
+</ul>
+</div>
+<div class="bg-purple-100 p-4 rounded-xl">
+<b>Aspire</b>
+<ul class="text-sm mt-2 list-disc ml-4">
+<li>Use transparency</li>
+<li>Create visual trap</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- Slide 9 -->
+<div class="slide">
+<h2 class="text-2xl font-bold">Smart Screen Time</h2>
+<p class="mt-4">Balance creativity with rest. Coding is powerful — but health matters too.</p>
+</div>
+
+</div>
+
+<div class="flex justify-between mt-6">
+<button onclick="prev()" class="px-4 py-2 bg-white rounded-xl shadow">Prev</button>
+<button onclick="next()" class="px-4 py-2 bg-white rounded-xl shadow">Next</button>
+</div>
+
+</div>
+
+<script>
+let current=0
+const slides=document.querySelectorAll('.slide')
+const counter=document.getElementById('counter')
+
+function showSlide(i){
+slides.forEach(s=>s.classList.remove('active'))
+slides[i].classList.add('active')
+counter.textContent=(i+1)+" / "+slides.length
+}
+function next(){if(current<slides.length-1){current++;showSlide(current)}}
+function prev(){if(current>0){current--;showSlide(current)}}
+
+function allowDrop(ev){ev.preventDefault()}
+function drag(ev){ev.dataTransfer.setData("text",ev.target.id)}
+function drop(ev){
+ev.preventDefault()
+let data=ev.dataTransfer.getData("text")
+if(ev.target.dataset.answer===data){
+document.getElementById("dragResult").textContent="Correct!"
+}else{
+document.getElementById("dragResult").textContent="Try again!"
+}
+}
+
+function check(btn,isCorrect){
+document.getElementById("quizResult").textContent=isCorrect?"Correct!":"Not quite!"
+}
+
+showSlide(0)
+</script>
+
+</body>
+</html>
